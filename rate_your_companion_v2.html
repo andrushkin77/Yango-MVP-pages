@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yango - Rate Your Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            background: white;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #e8e8e8;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .rate-content {
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #7a7a7a;
+            margin-bottom: 48px;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            margin: 0 auto 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: #bbb;
+        }
+
+        .companion-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .rate-instruction {
+            font-size: 15px;
+            color: #7a7a7a;
+            margin-bottom: 32px;
+        }
+
+        .stars-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .star {
+            font-size: 48px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #d0d0d0;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        .star.active {
+            color: #FFD700;
+        }
+
+        .rating-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 24px;
+            min-height: 28px;
+        }
+
+        .submit-rating-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 18px;
+            background: #E85D4A;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .submit-rating-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .submit-rating-btn:hover {
+            background: #d64a37;
+        }
+
+        .connection-content {
+            padding: 64px 32px;
+            text-align: center;
+        }
+
+        .emoji-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .connection-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+        }
+
+        .connection-text {
+            font-size: 16px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            margin-bottom: 48px;
+            padding: 0 16px;
+        }
+
+        .connection-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .connection-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .connection-btn.primary {
+            background: #E85D4A;
+            color: white;
+        }
+
+        .connection-btn.primary:hover {
+            background: #d64a37;
+        }
+
+        .connection-btn.secondary {
+            background: #f5f5f5;
+            color: #2c2c2c;
+        }
+
+        .connection-btn.secondary:hover {
+            background: #e8e8e8;
+        }
+
+        .banner {
+            background: #E85D4A;
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .banner-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .banner-text {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .profile-form {
+            padding: 40px 32px;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .photo-upload {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px dashed #d0d0d0;
+            margin: 0 auto 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .photo-upload:hover {
+            border-color: #E85D4A;
+            background: #fef9f8;
+        }
+
+        .camera-icon {
+            font-size: 48px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .upload-text {
+            font-size: 15px;
+            color: #999;
+        }
+
+        .tip-text {
+            font-size: 14px;
+            color: #7a7a7a;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #2c2c2c;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #E85D4A;
+            background: #fef9f8;
+        }
+
+        .input-hint {
+            font-size: 14px;
+            color: #7a7a7a;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: #E85D4A;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #d64a37;
+        }
+
+        .submit-btn:disabled {
+            background: #f5c9c3;
+            cursor: not-allowed;
+        }
+
+        .success-banner {
+            background: #E85D4A;
+            color: white;
+            padding: 24px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .success-banner-text {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Rate companion -->
+    <div class="container" id="screen1">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">Rate your companion</div>
+        </div>
+
+        <div class="rate-content">
+            <div class="main-title">Did you enjoy the ride?</div>
+            <div class="subtitle">Let Calvin know how it went</div>
+
+            <div class="profile-photo">
+                <div class="photo-placeholder">
+                <img src="images/Calvin2.jpeg" alt="Photo 1">
+                </div>
+            </div>
+
+            <div class="companion-name">Calvin</div>
+            <div class="rate-instruction">Tap stars to rate</div>
+
+            <div class="stars-container">
+                <span class="star" data-rating="1" onclick="setRating(1)">★</span>
+                <span class="star" data-rating="2" onclick="setRating(2)">★</span>
+                <span class="star" data-rating="3" onclick="setRating(3)">★</span>
+                <span class="star" data-rating="4" onclick="setRating(4)">★</span>
+                <span class="star" data-rating="5" onclick="setRating(5)">★</span>
+            </div>
+
+            <div class="rating-text" id="ratingText"></div>
+
+            <button class="submit-rating-btn" id="submitBtn" onclick="submitRating()">Submit Rating</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Connection offer -->
+    <div class="container hidden" id="screen2">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">Connection</div>
+        </div>
+
+        <div class="connection-content">
+            <div class="emoji-icon">🤝</div>
+            <div class="connection-title">Great news!</div>
+            <div class="connection-text">
+                Would you like to get to know Calvin better? You'll be able to see their interests, contact them, and even plan your next ride together.
+            </div>
+
+            <div class="connection-buttons">
+                <button class="connection-btn primary" onclick="acceptConnection()">Yes, I'd like to connect</button>
+                <button class="connection-btn secondary" onclick="declineConnection()">No, maybe later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Create profile -->
+    <div class="container hidden" id="screen3">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">Create Profile</div>
+        </div>
+
+        <div class="banner">
+            <div>
+                <div class="banner-title">Just one more step!</div>
+                <div class="banner-text">Create your profile to connect with Calvin</div>
+            </div>
+        </div>
+
+        <div class="profile-form">
+            <div class="form-section">
+                <label class="form-label">Your Photo</label>
+                <div class="photo-upload" onclick="alert('Upload photo functionality')">
+                    <div class="camera-icon">📷</div>
+                    <div class="upload-text">Add photo</div>
+                </div>
+                <div class="tip-text">
+                    <span>💡</span>
+                    <span>A real photo increases your chances of being liked back by 80%</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="input-field" placeholder="Enter your name" id="nameInput">
+                <div class="input-hint">Use your real name to build trust</div>
+            </div>
+
+            <button class="submit-btn" onclick="createProfile()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Offer to exchange contacts -->
+    <div class="container hidden" id="screen4">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">Connection</div>
+        </div>
+
+        <div class="connection-content">
+            <div class="emoji-icon">✨</div>
+            <div class="connection-title">Profile created!</div>
+            <div class="connection-text">
+                Would you like to offer Calvin to exchange contact information?
+            </div>
+
+            <div class="connection-buttons">
+                <button class="connection-btn primary" onclick="sendConnectionRequest()">Yes, send request</button>
+                <button class="connection-btn secondary" onclick="skipConnectionRequest()">No, maybe later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 5: Confirmation -->
+    <div class="container hidden" id="screen5">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-title">Connection</div>
+        </div>
+
+        <div class="success-banner">
+            <div class="success-banner-text">Connection sent! 🎉</div>
+        </div>
+
+        <div class="connection-content" style="padding-top: 32px;">
+            <div class="emoji-icon">📬</div>
+            <div class="connection-title">Request sent!</div>
+            <div class="connection-text">
+                We'll notify you if Calvin responds to your connection request.
+            </div>
+
+            <div class="connection-buttons">
+                <button class="connection-btn primary" onclick="finishFlow()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        let selectedRating = 0;
+
+        const ratingTexts = {
+            1: "Poor 😞",
+            2: "Could be better 😐",
+            3: "Good 🙂",
+            4: "Great! 😊",
+            5: "Excellent! 🌟"
+        };
+
+        function goBack() {
+            if (currentScreen > 1) {
+                showScreen(currentScreen - 1);
+            } else {
+                window.history.back();
+            }
+        }
+
+        function showScreen(screenNumber) {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`screen${i}`).classList.add('hidden');
+            }
+            document.getElementById(`screen${screenNumber}`).classList.remove('hidden');
+            currentScreen = screenNumber;
+        }
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.star');
+            const ratingText = document.getElementById('ratingText');
+            const submitBtn = document.getElementById('submitBtn');
+
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+
+            ratingText.textContent = ratingTexts[rating];
+            submitBtn.classList.add('visible');
+        }
+
+        function submitRating() {
+            if (selectedRating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+
+            if (selectedRating >= 4) {
+                showScreen(2);
+            } else {
+                alert('Thanks for your feedback!');
+            }
+        }
+
+        function acceptConnection() {
+            showScreen(3);
+        }
+
+        function declineConnection() {
+            alert('Maybe next time!');
+        }
+
+        function createProfile() {
+            const name = document.getElementById('nameInput').value;
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+            showScreen(4);
+        }
+
+        function sendConnectionRequest() {
+            showScreen(5);
+        }
+
+        function skipConnectionRequest() {
+            alert('You can always connect later!');
+            finishFlow();
+        }
+
+        function finishFlow() {
+            alert('Returning to main app...');
+        }
+    </script>
+</body>
+</html>

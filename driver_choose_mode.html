@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yango Driver - Mode Selection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .driver-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .driver-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #999;
+        }
+
+        .driver-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 32px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #7a7a7a;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .mode-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .mode-button {
+            padding: 32px 32px;
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c2c2c;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .mode-button:hover {
+            border-color: #E85D4A;
+            background: #fef9f8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(232, 93, 74, 0.15);
+        }
+
+        .mode-button:active {
+            transform: translateY(0);
+        }
+
+        .mode-icon {
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="driver-photo">
+                <img src="images/img_driver.jpeg" alt="Driver photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="photo-placeholder">👤</div>
+            </div>
+            <div class="driver-name">Calvin</div>
+        </div>
+
+        <div class="content">
+            <div class="title">Choose your mode</div>
+            <div class="subtitle">Select how you want to drive today</div>
+
+            <div class="mode-buttons">
+                <button class="mode-button" onclick="selectMode('shared')">
+                    <span class="mode-icon">👥</span>
+                    <span>Shared Taxi</span>
+                </button>
+                <button class="mode-button" onclick="selectMode('taxi')">
+                    <span class="mode-icon">🚕</span>
+                    <span>Taxi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectMode(mode) {
+            if (mode === 'shared') {
+                alert('Entering Shared Taxi mode...');
+                // Redirect to shared taxi dashboard
+            } else {
+                alert('Entering Taxi mode...');
+                // Redirect to taxi dashboard
+            }
+        }
+    </script>
+</body>
+</html>
